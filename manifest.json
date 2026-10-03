@@ -1,0 +1,455 @@
+{
+  "plugin_id": "xy_cloud",
+  "name": "云服务与消息推送 (Cloud Services)",
+  "version": "0.51.0",
+  "group": "Cloud",
+  "group_icon": "☁",
+  "description": "提供云端接口调用、AI 大模型问答以及企业微信、钉钉、飞书群机器人消息推送等功能",
+  "actions": [
+    {
+      "tag": "CloudHttpRequest",
+      "display_name": "云端 HTTP 请求 (CloudHttpRequest)",
+      "icon": "🌐",
+      "platforms": "All",
+      "description": "调用外部云端 HTTP 接口 (API)，支持传递参数、自定义请求头与提取返回结果",
+      "keywords": [
+        "云端请求",
+        "http请求",
+        "api调用",
+        "restful",
+        "接口调用",
+        "网络请求",
+        "cloud_http",
+        "http_request",
+        "curl",
+        "webhook"
+      ],
+      "fields": [
+        {
+          "name": "url",
+          "display_name": "请求 URL",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "https://",
+          "presets": [
+            "https://"
+          ],
+          "description": "请求的目标 URL 地址 (支持变量插值)"
+        },
+        {
+          "name": "method",
+          "display_name": "请求方法",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "GET",
+          "presets": [
+            "GET",
+            "POST",
+            "PUT",
+            "DELETE",
+            "PATCH",
+            "HEAD"
+          ],
+          "description": "HTTP 请求方法"
+        },
+        {
+          "name": "headers",
+          "display_name": "请求头",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [],
+          "description": "HTTP 请求头 (支持多行 Key: Value 或 JSON 对象)"
+        },
+        {
+          "name": "query_params",
+          "display_name": "查询参数",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [],
+          "description": "URL 查询参数 (支持多行 k=v 或 JSON 对象)"
+        },
+        {
+          "name": "auth_type",
+          "display_name": "认证方式",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "None",
+          "presets": [
+            "None",
+            "Bearer Token",
+            "API Key (Header)",
+            "API Key (Query)",
+            "Basic Auth"
+          ],
+          "description": "接口鉴权方式"
+        },
+        {
+          "name": "auth_token",
+          "display_name": "认证令牌 / 密钥",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [
+            "env.API_KEY"
+          ],
+          "description": "认证令牌或凭据 (支持 env.KEY 或全局变量引用)"
+        },
+        {
+          "name": "auth_header_key",
+          "display_name": "API Key 字段名",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "Authorization",
+          "presets": [
+            "Authorization",
+            "X-API-Key",
+            "api_key",
+            "token"
+          ],
+          "description": "API Key 字段名 (默认为 Authorization 或 X-API-Key)"
+        },
+        {
+          "name": "body",
+          "display_name": "请求体",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [
+            "{}",
+            "[]"
+          ],
+          "description": "请求体内容 (支持 JSON 文本或表单数据，支持变量插值)"
+        },
+        {
+          "name": "content_type",
+          "display_name": "Content-Type",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "application/json",
+          "presets": [
+            "application/json",
+            "application/x-www-form-urlencoded",
+            "text/plain",
+            "multipart/form-data"
+          ],
+          "description": "Content-Type 请求类型"
+        },
+        {
+          "name": "timeout_secs",
+          "display_name": "超时时间 (秒)",
+          "intrinsic_type": "number",
+          "default_type": "number",
+          "default_value": "30",
+          "presets": [
+            "10",
+            "30",
+            "60",
+            "120"
+          ],
+          "description": "请求超时时间 (秒)"
+        },
+        {
+          "name": "proxy",
+          "display_name": "网络代理",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [
+            "http://127.0.0.1:7890",
+            "socks5://127.0.0.1:1080"
+          ],
+          "description": "网络代理地址 (可选)"
+        },
+        {
+          "name": "retry_count",
+          "display_name": "重试次数",
+          "intrinsic_type": "number",
+          "default_type": "number",
+          "default_value": "3",
+          "presets": [
+            "0",
+            "1",
+            "3",
+            "5"
+          ],
+          "description": "遇到 429/5xx 错误时的最大重试次数"
+        },
+        {
+          "name": "json_path",
+          "display_name": "提取 JSONPath",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [
+            "data",
+            "data.items[0]",
+            "choices[0].message.content"
+          ],
+          "description": "从 JSON 响应中提取指定字段的路径"
+        },
+        {
+          "name": "output_var",
+          "display_name": "输出变量名",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "http_response",
+          "presets": [
+            "http_response",
+            "api_result",
+            "token"
+          ],
+          "description": "将响应内容存储到的目标变量名"
+        }
+      ],
+      "output_type": "string"
+    },
+    {
+      "tag": "CloudLLM",
+      "display_name": "云端大模型 (CloudLLM)",
+      "icon": "☁️",
+      "platforms": "All",
+      "description": "调用 DeepSeek、ChatGPT、通义千问等云端 AI 大模型，进行智能问答、文章总结或提取关键信息",
+      "keywords": [
+        "大模型",
+        "llm",
+        "openai",
+        "deepseek",
+        "gpt",
+        "qwen",
+        "通义千问",
+        "ai文本生成",
+        "ai总结",
+        "chatgpt",
+        "cloud_llm"
+      ],
+      "fields": [
+        {
+          "name": "endpoint",
+          "display_name": "API 端点",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "https://api.deepseek.com/v1",
+          "presets": [
+            "https://api.deepseek.com/v1",
+            "https://api.openai.com/v1",
+            "https://dashscope.aliyuncs.com/compatible-mode/v1",
+            "https://api.moonshot.cn/v1",
+            "http://localhost:11434/v1"
+          ],
+          "description": "OpenAI 兼容的大模型 API 端点"
+        },
+        {
+          "name": "api_key",
+          "display_name": "API 密钥",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [
+            "env.DEEPSEEK_API_KEY",
+            "env.OPENAI_API_KEY"
+          ],
+          "description": "大模型 API Key (支持 env 环境变量引用)"
+        },
+        {
+          "name": "model",
+          "display_name": "模型名称",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "deepseek-chat",
+          "presets": [
+            "deepseek-chat",
+            "deepseek-reasoner",
+            "gpt-4o",
+            "gpt-4o-mini",
+            "qwen-plus",
+            "qwen-max",
+            "moonshot-v1-8k",
+            "llama3.1"
+          ],
+          "description": "大模型名称标识"
+        },
+        {
+          "name": "prompt",
+          "display_name": "用户提示词",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [],
+          "description": "输入给大模型的主提示词 (支持变量插值)"
+        },
+        {
+          "name": "system_prompt",
+          "display_name": "系统角色提示词",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "You are a helpful assistant.",
+          "presets": [
+            "You are a helpful assistant.",
+            "你是一个高效的自动化助手，精通数据抽取与总结。"
+          ],
+          "description": "系统角色行为准则 Prompt"
+        },
+        {
+          "name": "temperature",
+          "display_name": "温度 (0.0~2.0)",
+          "intrinsic_type": "real",
+          "default_type": "real",
+          "default_value": "0.7",
+          "presets": [
+            "0.2",
+            "0.7",
+            "1.0"
+          ],
+          "description": "采样温度 (值越低回答越严谨确定)"
+        },
+        {
+          "name": "max_tokens",
+          "display_name": "最大 Token 数",
+          "intrinsic_type": "number",
+          "default_type": "number",
+          "default_value": "2048",
+          "presets": [
+            "1024",
+            "2048",
+            "4096",
+            "8192"
+          ],
+          "description": "最大输出 Token 长度限制"
+        },
+        {
+          "name": "json_mode",
+          "display_name": "强制 JSON 模式",
+          "intrinsic_type": "number",
+          "default_type": "number",
+          "default_value": "0",
+          "presets": [
+            "0",
+            "1"
+          ],
+          "description": "是否强制大模型输出结构化 JSON (0 关, 1 开)"
+        },
+        {
+          "name": "output_var",
+          "display_name": "输出变量名",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "ai_content",
+          "presets": [
+            "ai_content",
+            "llm_result",
+            "summary"
+          ],
+          "description": "将模型回答内容保存到的变量名"
+        }
+      ],
+      "output_type": "string"
+    },
+    {
+      "tag": "CloudNotify",
+      "display_name": "群机器人通知 (CloudNotify)",
+      "icon": "📢",
+      "platforms": "All",
+      "description": "向企业微信、钉钉、飞书等群机器人发送文字或 Markdown 格式的消息通知与报警",
+      "keywords": [
+        "群机器人",
+        "企业微信",
+        "钉钉",
+        "飞书",
+        "通知",
+        "告警",
+        "webhook",
+        "notify",
+        "dingtalk",
+        "feishu",
+        "wecom"
+      ],
+      "fields": [
+        {
+          "name": "channel",
+          "display_name": "机器人渠道",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "DingTalk",
+          "presets": [
+            "DingTalk",
+            "WeCom",
+            "Feishu",
+            "CustomWebhook"
+          ],
+          "description": "通知渠道 (DingTalk 钉钉, WeCom 企业微信, Feishu 飞书, CustomWebhook)"
+        },
+        {
+          "name": "webhook_url",
+          "display_name": "Webhook 地址",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [
+            "env.NOTIFY_WEBHOOK_URL"
+          ],
+          "description": "群机器人的完整 Webhook 接口地址"
+        },
+        {
+          "name": "secret",
+          "display_name": "加签密钥 (可选)",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [
+            "env.NOTIFY_SECRET"
+          ],
+          "description": "钉钉或飞书机器人的加签密钥 Secret (用于签名防伪造)"
+        },
+        {
+          "name": "msg_type",
+          "display_name": "消息格式",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "text",
+          "presets": [
+            "text",
+            "markdown"
+          ],
+          "description": "消息格式 (text 纯文本, markdown 格式)"
+        },
+        {
+          "name": "title",
+          "display_name": "消息标题",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "自动化流程通知",
+          "presets": [
+            "流程执行告警",
+            "日常数据报告",
+            "自动化流程完成通知"
+          ],
+          "description": "消息标题 (Markdown 卡片格式时生效)"
+        },
+        {
+          "name": "content",
+          "display_name": "消息正文",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [],
+          "description": "要推送的正文消息内容 (支持变量插值与多行文本)"
+        },
+        {
+          "name": "output_var",
+          "display_name": "输出变量名",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "notify_response",
+          "presets": [
+            "notify_response",
+            "notify_status"
+          ],
+          "description": "存储机器人响应结果的变量名 (可选)"
+        }
+      ],
+      "output_type": "string"
+    }
+  ]
+}

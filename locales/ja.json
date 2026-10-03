@@ -1,0 +1,19 @@
+{
+  "name": "クラウドサービス＆通知 (Cloud Services)",
+  "description": "クラウドHTTPリクエスト、大規模言語モデル呼出、ボット通知機能を提供します",
+  "group": "クラウドサービス",
+  "actions": {
+    "CloudHttpRequest": {
+      "display_name": "クラウドHTTPリクエスト",
+      "description": "クラウド上のAPIエンドポイントにHTTPリクエストを送信します"
+    },
+    "CloudLLM": {
+      "display_name": "クラウド大規模言語モデル (LLM)",
+      "description": "DeepSeekやOpenAIなどのクラウドAIモデルを呼び出してスマート対話や要約を実行します"
+    },
+    "CloudNotify": {
+      "display_name": "グループボット通知 (Webhook)",
+      "description": "チャットツールやグループボット（Slack、Discord等）にアラートやメッセージを送信します"
+    }
+  }
+}

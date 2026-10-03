@@ -1,0 +1,19 @@
+{
+  "name": "Cloud Services & Push (Cloud Services)",
+  "description": "Provides cloud HTTP requests, cloud LLM chat, and group bot webhook notifications",
+  "group": "Cloud Services",
+  "actions": {
+    "CloudHttpRequest": {
+      "display_name": "Cloud HTTP Request",
+      "description": "Send HTTP requests to cloud endpoints with custom parameters and headers"
+    },
+    "CloudLLM": {
+      "display_name": "Cloud LLM Chat",
+      "description": "Interact with hosted AI models (DeepSeek, OpenAI, Claude) for chat and reasoning"
+    },
+    "CloudNotify": {
+      "display_name": "Bot Notification (Webhook)",
+      "description": "Send alert notifications and messages to Discord, Slack, DingTalk, or Lark bots"
+    }
+  }
+}
