@@ -1,19 +1,19 @@
 {
   "name": "雲端服務與訊息推播 (Cloud Services)",
-  "description": "提供雲端 HTTP 介面請求、雲端大模型調用與機器人 Webhook 訊息通知能力",
+  "description": "提供雲端 HTTP 介面請求、雲端大模型調用與多渠道機器人 Webhook 訊息通知能力",
   "group": "雲端服務",
   "actions": {
     "CloudHttpRequest": {
       "display_name": "雲端 HTTP 請求 (CloudHttpRequest)",
-      "description": "調用外部雲端 HTTP 介面 (API)，支援傳遞參數、自訂請求標頭與擷取返回結果"
+      "description": "調用外部雲端 HTTP 介面 (API)，支援傳遞參數、自訂請求標頭、忽略 TLS 憑證驗證與擷取返回結果"
     },
     "CloudLLM": {
       "display_name": "雲端大模型 (CloudLLM)",
-      "description": "調用 DeepSeek、ChatGPT、通義千問等雲端 AI 大模型，進行智慧問答、文章總結或擷取關鍵資訊"
+      "description": "調用 DeepSeek、ChatGPT、通義千問等雲端 AI 大模型，支援思維鏈擷取、Strict JSON Schema 約束與智慧問答"
     },
     "CloudNotify": {
       "display_name": "群組機器人通知 (CloudNotify)",
-      "description": "透過企業微信、釘釘、飛書等群組機器人發送警報通知與業務訊息"
+      "description": "透過企業微信、釘釘、飛書、Slack、Discord、Telegram 等群組機器人發送警報通知、卡片與 @提醒訊息"
     }
   }
 }

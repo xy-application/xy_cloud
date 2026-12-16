@@ -1,19 +1,19 @@
 {
   "name": "Cloud-Dienste & Push (Cloud Services)",
-  "description": "Bietet Cloud-HTTP-Anfragen, Cloud-LLM-Chat und Bot-Webhook-Benachrichtigungen",
+  "description": "Bietet Cloud-HTTP-Anfragen, Cloud-LLM-Chat mit Denkkettenextraktion und Multi-Kanal-Bot-Benachrichtigungen",
   "group": "Cloud-Dienste",
   "actions": {
     "CloudHttpRequest": {
       "display_name": "Cloud-HTTP-Anfrage",
-      "description": "Sendet HTTP-Anfragen an Cloud-Endpunkte mit benutzerdefinierten Headern"
+      "description": "Sendet HTTP-Anfragen an Cloud-Endpunkte mit Headern, TLS-Ignorierung und JSONPath-Extraktion"
     },
     "CloudLLM": {
       "display_name": "Cloud-LLM-Chat",
-      "description": "Interagiert mit gehosteten KI-Modellen für Textgenerierung und Zusammenfassungen"
+      "description": "Interagiert mit gehosteten KI-Modellen für Textgenerierung, Denkkettenextraktion und Strict JSON Schema"
     },
     "CloudNotify": {
       "display_name": "Bot-Benachrichtigung (Webhook)",
-      "description": "Sendet Benachrichtigungen und Alarmmeldungen über Webhook-Bots an Chatgruppen"
+      "description": "Sendet Benachrichtigungen, interaktive Karten und @Erwähnungen über Webhook-Bots an Slack, Discord, Telegram usw."
     }
   }
 }

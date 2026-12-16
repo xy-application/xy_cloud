@@ -1,19 +1,19 @@
 {
   "name": "클라우드 서비스 및 푸시 알림 (Cloud Services)",
-  "description": "클라우드 HTTP 요청, 클라우드 대규모 언어 모델 호출 및 봇 알림 기능을 제공합니다",
+  "description": "클라우드 HTTP 요청, 클라우드 대규모 언어 모델 호출 및 다중 채널 봇 알림 기능을 제공합니다",
   "group": "클라우드 서비스",
   "actions": {
     "CloudHttpRequest": {
       "display_name": "클라우드 HTTP 요청",
-      "description": "외부 클라우드 HTTP API를 호출하여 파라미터 및 헤더를 전송하고 결과를 수신합니다"
+      "description": "외부 클라우드 HTTP API를 호출하여 파라미터, 헤더 전송, TLS 검증 건너뛰기 및 JSONPath 추출을 지원합니다"
     },
     "CloudLLM": {
       "display_name": "클라우드 대규모 언어 모델 (LLM)",
-      "description": "DeepSeek, ChatGPT 등 클라우드 AI 모델을 호출하여 질문 답변 및 요약을 수행합니다"
+      "description": "DeepSeek, ChatGPT 등 AI 모델을 호출하여 질의응답, 추론 체인 추출 및 엄격한 JSON Schema 출력을 수행합니다"
     },
     "CloudNotify": {
       "display_name": "그룹 봇 알림 (Webhook)",
-      "description": "Discord, Slack, 메신저 봇의 웹훅을 통해 알림 메시지를 전송합니다"
+      "description": "Slack, Discord, Telegram, 딩톡 등 메신저 봇을 통해 알림 메시지, 카드 및 @멘션을 전송합니다"
     }
   }
 }

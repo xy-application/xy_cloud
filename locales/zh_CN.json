@@ -1,19 +1,19 @@
 {
   "name": "云服务与消息推送 (Cloud Services)",
-  "description": "提供云端 HTTP 接口请求、云端大模型调用与机器人 Webhook 消息通知能力",
+  "description": "提供云端 HTTP 接口请求、云端大模型调用与多渠道机器人 Webhook 消息通知能力",
   "group": "云端服务",
   "actions": {
     "CloudHttpRequest": {
       "display_name": "云端 HTTP 请求 (CloudHttpRequest)",
-      "description": "调用外部云端 HTTP 接口 (API)，支持传递参数、自定义请求头与提取返回结果"
+      "description": "调用外部云端 HTTP 接口 (API)，支持传递参数、自定义请求头、忽略 TLS 证书校验与提取返回结果"
     },
     "CloudLLM": {
       "display_name": "云端大模型 (CloudLLM)",
-      "description": "调用 DeepSeek、ChatGPT、通义千问等云端 AI 大模型，进行智能问答、文章总结或提取关键信息"
+      "description": "调用 DeepSeek、ChatGPT、通义千问等云端 AI 大模型，支持思维链提取、Strict JSON Schema 约束与智能问答"
     },
     "CloudNotify": {
       "display_name": "群机器人通知 (CloudNotify)",
-      "description": "通过企业微信、钉钉、飞书等群机器人发送报警通知与业务消息"
+      "description": "通过企业微信、钉钉、飞书、Slack、Discord、Telegram 等群机器人发送报警通知、卡片与 @提醒消息"
     }
   }
 }

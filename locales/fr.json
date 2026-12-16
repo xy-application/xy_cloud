@@ -1,19 +1,19 @@
 {
   "name": "Services Cloud & Notifications (Cloud Services)",
-  "description": "Fournit des requêtes HTTP cloud, des modèles LLM et des notifications webhook",
+  "description": "Fournit des requêtes HTTP cloud, des modèles LLM avec extraction de pensée et des notifications multi-canaux",
   "group": "Services cloud",
   "actions": {
     "CloudHttpRequest": {
       "display_name": "Requête HTTP Cloud",
-      "description": "Envoie des requêtes HTTP vers des API cloud avec en-têtes personnalisés"
+      "description": "Envoie des requêtes HTTP vers des API cloud avec en-têtes, ignorer TLS et extraction JSONPath"
     },
     "CloudLLM": {
       "display_name": "Chat LLM Cloud",
-      "description": "Interagit avec les modèles d'IA cloud pour le chat et l'analyse"
+      "description": "Interagit avec les modèles d'IA cloud pour le chat, l'extraction de chaîne de pensée et Strict JSON Schema"
     },
     "CloudNotify": {
       "display_name": "Notification par bot (Webhook)",
-      "description": "Envoie des alertes et messages vers Discord, Slack ou d'autres bots webhook"
+      "description": "Envoie des alertes, cartes interactives et @mentions vers Discord, Slack, Telegram ou d'autres bots webhook"
     }
   }
 }
