@@ -1,7 +1,7 @@
 {
   "plugin_id": "xy_cloud",
   "name": "云服务与消息推送 (Cloud Services)",
-  "version": "0.56.0",
+  "version": "0.57.0",
   "group": "Cloud",
   "group_icon": "☁",
   "description": "提供云端接口调用、AI 大模型问答以及企业微信、钉钉、飞书群机器人消息推送等功能",

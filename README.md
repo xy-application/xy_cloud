@@ -1,6 +1,6 @@
 # ☁️ 云服务与消息推送 (Cloud Services)
 
-[![Plugin Version](https://img.shields.io/badge/version-0.56.0-blue.svg)](manifest.json)
+[![Plugin Version](https://img.shields.io/badge/version-0.57.0-blue.svg)](manifest.json)
 [![Group](https://img.shields.io/badge/group-Cloud-skyblue.svg)](#)
 [![Platform](https://img.shields.io/badge/platform-All-green.svg)](#)
 [![License](https://img.shields.io/badge/license-Freeware-brightgreen.svg)](#)
